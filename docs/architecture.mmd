@@ -1,0 +1,13 @@
+flowchart TD
+    A[CBIS-DDSM Input\nPNG or DICOM] --> B[Preprocess and Augment\nResize 224x224, normalize, flips, rotation, jitter, noise]
+    B --> C[MobileNetV2 Backbone\nFine-tuned last blocks]
+    C --> D[Classifier Head\nDropout 0.4 + Linear 1280->2 + Softmax]
+    C --> E[Grad-CAM Head\nFeature maps + gradients]
+    C --> F[LIME Head\nSLIC + perturbation + ridge]
+    D --> G[Prediction\nBenign or Malignant + confidence]
+    E --> H[Saliency Heatmap]
+    F --> I[Superpixel Importance Map]
+    G --> J[Textual Interpretation Engine]
+    H --> J
+    I --> J
+    J --> K[Clinical Report\nShape, margin, density, location]
