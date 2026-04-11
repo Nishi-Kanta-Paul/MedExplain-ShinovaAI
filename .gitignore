@@ -1,0 +1,40 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# ─── Data (never commit raw/processed images) ───────────────────────────────
+data/images/
+data/raw/
+data/processed/
+data/masks/
+Skin Cancer/
+ShinovaAI_Dataset-*/
+*.zip
+*.tar.gz
+*.7z
+
+# ─── Model Checkpoints & Large Binary Files ─────────────────────────────────
+experiments/*/checkpoints/
+*.pth
+*.h5
+*.pkl
+*.pb
+
+# ─── Experiment Logs (keep results.json but ignore verbose logs) ─────────────
+experiments/*/logs/
+
+# ─── IDEs and local configs ──────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+.env
